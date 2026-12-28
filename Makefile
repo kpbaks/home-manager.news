@@ -6,7 +6,7 @@ NU := nu --no-config-file --no-history
 update: feed.json news.json
 
 feed.json: news.json ./scripts/convert-to-json-feed.nu
-	$(NU) ./scripts/convert-to-json-feed.nu $< --feed-url https://github.com/kpbaks/home-manager.news/blob/main/$@ > $@
+	$(NU) ./scripts/convert-to-json-feed.nu $< --feed-url https://raw.githubusercontent.com/kpbaks/home-manager.news/main/$@ > $@
 
 news.json:
 	$(NIX) eval --no-write-lock-file --json .#news > $@
