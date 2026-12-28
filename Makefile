@@ -3,11 +3,12 @@ NU := nu --no-config-file --no-history
 
 .PHONY: update
 
-update: feed.json news.json
+update: feed.json
 
 feed.json: news.json ./scripts/convert-to-json-feed.nu
 	$(NU) ./scripts/convert-to-json-feed.nu $< --feed-url https://raw.githubusercontent.com/kpbaks/home-manager.news/main/$@ > $@
 
+.INTERMEDIATE: news.json
 news.json:
 	$(NIX) eval --no-write-lock-file --json .#news > $@
 
