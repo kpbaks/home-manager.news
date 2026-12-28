@@ -11,6 +11,7 @@ def main [news_json_file: path, --feed-url: string]: nothing -> string {
     {
       id: $entry.id
       date_published: $entry.time
+      title: ($entry.message | lines | each { str trim } | compact --empty | first | default "Home Manager news")
       content_text: $entry.message
     }
   }
