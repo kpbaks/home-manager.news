@@ -1,16 +1,12 @@
 {
   description = "home-manager.news: Get news of home-manager module changes as a RSS/Atom feed";
 
-  inputs = {
-    # keep-sorted start block=yes
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # keep-sorted end
-  };
-
   outputs =
-    inputs@{ flake-parts, ... }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
+    { self, ... }@args:
+    let
+      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
+    in
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "x86_64-linux"
         "aarch64-linux"
@@ -51,6 +47,7 @@
               shellcheck
               shfmt
               statix
+              tack
               tagref
               tombi
               typos
