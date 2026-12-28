@@ -7,6 +7,23 @@
       inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      flake.news =
+        let
+          home = inputs.home-manager.lib.homeManagerConfiguration {
+            pkgs = import inputs.nixpkgs { system = "x86_64-linux"; };
+            modules = [
+              {
+                home.username = "news";
+                home.homeDirectory = "/home/news";
+                home.stateVersion = "26.11";
+              }
+            ];
+          };
+        in
+        {
+          inherit (home.config.news) display entries;
+        };
+
       systems = [
         "x86_64-linux"
         "aarch64-linux"
@@ -35,9 +52,11 @@
             packages = with pkgs; [
               # keep-sorted start block=yes
               bash-language-server
+              check-jsonschema
               committed
               deadnix
               editorconfig-checker
+              gnumake
               home-manager
               just
               just-lsp
@@ -58,6 +77,7 @@
               tagref
               tombi
               typos
+              vscode-json-languageserver
               # keep-sorted end
             ];
           };

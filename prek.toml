@@ -104,6 +104,19 @@ rev = "1cfc846511d1d668aad20a2268f41fabb576d2ee"  # frozen: v4.1.0
 hooks = [{ id = "editorconfig-checker" }]
 
 [[repos]]
+repo = "https://github.com/python-jsonschema/check-jsonschema"
+rev = "0.40.0"
+hooks = [
+  {
+    id = "check-jsonschema",
+    args = ["--schemafile", "https://www.schemastore.org/feed.json"],
+    # NOTE: fix to prevent the PYTHONPATH set by the Nix shell to interfere with packages.
+    env = { PYTHONPATH = "" },
+    files = { glob = "feed.json" },
+  },
+]
+
+[[repos]]
 repo = "local"
 hooks = [
   {
