@@ -42,19 +42,19 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/google/keep-sorted"
-rev = "167f8ca836e2a3639087849ce0a2f702f8835f88"  # frozen: v0.11.0
+rev = "2073fa43223dc41f12a10a024ea7f4295e0ae6cb"  # frozen: v0.12.0
 # https://github.com/google/keep-sorted/blob/main/.pre-commit-hooks.yaml
 hooks = [{ id = "keep-sorted" }]
 
 [[repos]]
 repo = "https://github.com/stepchowfun/tagref"
-rev = "1b7a87fbf91bf64ff7c1337c383a72f0822f5288"  # frozen: v1.14.0
+rev = "d6a3e847163886a2574503a8112c9a1d1654c9d7"  # frozen: v1.14.1
 # https://github.com/google/keep-sorted/blob/main/.pre-commit-hooks.yaml
 hooks = [{ id = "tagref" }]
 
 [[repos]]
 repo = "https://github.com/rvben/rumdl-pre-commit"
-rev = "10e90d8bc9f1e08f45b243a79d7340e6d8df4020"  # frozen: v0.3.11
+rev = "1f6f8de598174a974d62541e46694dfa52d6b563"  # frozen: v0.4.3
 hooks = [
   {
     id = "rumdl",
@@ -67,7 +67,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/tombi-toml/tombi-pre-commit"
-rev = "da554525c80511263760baeff0285b8c4b0810a3"  # frozen: v1.12.0
+rev = "5cc0c4cc287dae6446dfa03319daaa93bce5568f"  # frozen: v1.12.1
 hooks = [{ id = "tombi-format", stage_fixed = true }, { id = "tombi-lint" }]
 
 [[repos]]
