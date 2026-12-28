@@ -135,6 +135,21 @@ hooks = [
 ]
 
 [[repos]]
+repo = "https://codeberg.org/wvhulle/nu-lint"
+rev = "v1.9.2"
+hooks = [
+  {
+    id = "nu-lint",
+    language = "system",
+    args = [
+      "--config",
+      # [file:.config/nu-lint.toml]
+      ".config/nu-lint.toml",
+    ],
+  }
+]
+
+[[repos]]
 repo = "local"
 hooks = [
   {

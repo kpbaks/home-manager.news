@@ -2,7 +2,10 @@
 # https://www.jsonfeed.org/version/1.1/
 # https://en.wikipedia.org/wiki/JSON_Feed
 
-def main [news_json_file: path, --feed-url: string]: nothing -> string {
+def main [
+  news_json_file: path # Home Manager news JSON to convert
+  --feed-url: string # Optional URL of the JSON feed
+]: nothing -> string {
 
   # https://www.jsonfeed.org/version/1.1/#:~:text=below%20for%20details.-,Items,-items%20is%20an
   let items: list = open $news_json_file
