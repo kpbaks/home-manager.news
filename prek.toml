@@ -117,8 +117,25 @@ hooks = [
 ]
 
 [[repos]]
+repo = "https://github.com/rhysd/actionlint"
+rev = "914e7df21a07ef503a81201c76d2b11c789d3fca"
+hooks = [{ id = "actionlint-system" }]
+
+[[repos]]
+repo = "https://github.com/zizmorcore/zizmor-pre-commit"
+rev = "c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8"
+hooks = [{ id = "zizmor", args = ["--no-progress", "--offline"] }]
+
+[[repos]]
 repo = "local"
 hooks = [
+  {
+    id = "wrkflw",
+    name = "wrkflw validate",
+    language = "system",
+    entry = "wrkflw validate --exit-code",
+    files = { glob = ".github/workflows/*.{yaml,yml}" },
+  },
   {
     id = "shellcheck",
     name = "shellcheck",

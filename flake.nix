@@ -51,6 +51,7 @@
           devShells.default = pkgs.mkShell {
             packages = with pkgs; [
               # keep-sorted start block=yes
+              actionlint
               bash-language-server
               check-jsonschema
               committed
@@ -78,6 +79,9 @@
               tombi
               typos
               vscode-json-languageserver
+              wrkflw
+              yaml-language-server
+              zizmor
               # keep-sorted end
             ];
           };

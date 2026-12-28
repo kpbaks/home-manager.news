@@ -1,0 +1,44 @@
+---
+name: Update news feed
+on:
+  schedule:
+    - cron: "0 10 * * *" # https://crontab.guru/#0_10_*_*_*
+  workflow_dispatch:
+
+concurrency:
+  group: update-news-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c
+      - name: Update news feed
+        run: |
+          nix --extra-experimental-features 'nix-command flakes' develop --command bash -e -c '
+            tack update home-manager
+            make --always-make update
+          '
+      - name: Commit and push changes
+        run: |-
+          changes=$(git diff --name-only -- news.json feed.json)
+          if [ -n "$changes" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add .tack/pins.lock.json news.json feed.json
+            git commit -m 'chore: update home-manager news feed'
+            auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+            printf '::add-mask::%s\n' "$auth"
+            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD:main
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
