@@ -127,6 +127,14 @@ rev = "c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8"
 hooks = [{ id = "zizmor", args = ["--no-progress", "--offline"] }]
 
 [[repos]]
+repo = "https://github.com/EbodShojaei/bake"
+rev = "2ae29f68f2e198cd9c6bc8e1d71ca0679060aa4f"  # frozen: v1.5.0
+hooks = [
+  { id = "mbake-format" },
+  { id = "mbake-validate" },
+]
+
+[[repos]]
 repo = "local"
 hooks = [
   {

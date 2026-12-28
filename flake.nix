@@ -65,6 +65,8 @@
               just-lsp
               keep-sorted
               lychee
+              mbake
+              modd
               nil
               nixfmt
               nu-lint

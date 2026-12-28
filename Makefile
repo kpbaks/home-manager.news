@@ -1,5 +1,8 @@
 NIX := nix --extra-experimental-features 'nix-command flakes'
-NU := nu --no-config-file --no-history
+NU  := nu --no-config-file --no-history
+
+# Added to satisfy `mbake format Makefile`
+.SUFFIXES: .github/workflows/actions.lock
 
 .PHONY: update
 
