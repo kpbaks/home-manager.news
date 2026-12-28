@@ -10,3 +10,8 @@ feed.json: news.json ./scripts/convert-to-json-feed.nu
 
 news.json:
 	$(NIX) eval --no-write-lock-file --json .#news > $@
+
+.github/workflows/actions.lock:
+	# NOTE: `nix develop --command gh actions-lock` does not work,
+	# so we have to run the program directly
+	gh-actions-lock

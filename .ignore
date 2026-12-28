@@ -1,4 +1,5 @@
 /flake.lock
+/.github/workflows/actions.lock
 !/.gitlab-ci-local-variables.yml
 # https://maki.sh/docs/configuration/#personal-instructions
 !/AGENTS.local.md

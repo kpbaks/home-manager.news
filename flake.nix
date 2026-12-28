@@ -57,6 +57,8 @@
               committed
               deadnix
               editorconfig-checker
+              gh
+              gh-actions-lock
               gnumake
               home-manager
               just
