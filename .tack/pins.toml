@@ -56,7 +56,6 @@ gh = "github:{path}"
 #   tags_from       fixed-only repo url or http(s) page to read tag's tags from, for an
 #                   asset that isn't a release download
 [inputs]
-
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-unstable"
 
