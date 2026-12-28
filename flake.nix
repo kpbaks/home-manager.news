@@ -24,6 +24,9 @@
             inherit system;
             overlays = [
               inputs.roc-overlay.overlays.default
+              (final: _prev: {
+                inherit (inputs.home-manager.packages.${final.stdenv.hostPlatform.system}) home-manager;
+              })
             ];
             config = { };
           };
@@ -35,6 +38,7 @@
               committed
               deadnix
               editorconfig-checker
+              home-manager
               just
               just-lsp
               keep-sorted

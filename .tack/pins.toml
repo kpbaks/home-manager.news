@@ -64,3 +64,6 @@ url = "github:hercules-ci/flake-parts"
 
 [inputs.roc-overlay]
 url = "github:roc-lang/roc-overlay"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
