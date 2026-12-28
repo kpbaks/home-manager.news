@@ -15,5 +15,6 @@
 
 /flake.lock gitlab-language=json
 
+/feed.atom linguist-generated=true
 /feed.json linguist-generated=true
 /news.json linguist-generated=true

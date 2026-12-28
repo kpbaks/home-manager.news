@@ -1,8 +1,9 @@
 # home-manager.news
 
-Home Manager news is available as a JSON Feed 1.1 at:
+Home Manager news is available in two formats:
 
-<https://raw.githubusercontent.com/kpbaks/home-manager.news/main/feed.json>
+- JSON Feed 1.1: <https://raw.githubusercontent.com/kpbaks/home-manager.news/main/feed.json>
+- Atom: <https://raw.githubusercontent.com/kpbaks/home-manager.news/main/feed.atom>
 
 Entries contain the news text but no individual article URLs; read them in your
 feed reader. Some readers may treat the addition of titles to existing entries
@@ -50,5 +51,10 @@ and press `Enter` to open a feed or entry.
 
 ## Newsboat
 
-Newsboat does not currently support JSON Feed natively, so it cannot subscribe
-to this feed directly. See the [upstream issue](https://github.com/newsboat/newsboat/issues/426).
+Add the Atom feed URL to `~/.newsboat/urls`:
+
+```text
+https://raw.githubusercontent.com/kpbaks/home-manager.news/main/feed.atom
+```
+
+Run `newsboat` and press `R` to reload all feeds.

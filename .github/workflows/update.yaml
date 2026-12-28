@@ -29,11 +29,11 @@ jobs:
           '
       - name: Commit and push changes
         run: |-
-          changes=$(git diff --name-only -- news.json feed.json)
-          if [ -n "$changes" ]; then
+          git add feed.json feed.atom
+          if ! git diff --cached --quiet -- feed.json feed.atom; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add .tack/pins.lock.json news.json feed.json
+            git add .tack/pins.lock.json
             git commit -m 'chore: update home-manager news feed'
             auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
             printf '::add-mask::%s\n' "$auth"

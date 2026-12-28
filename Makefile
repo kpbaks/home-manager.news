@@ -6,10 +6,13 @@ NU  := nu --no-config-file --no-history
 
 .PHONY: update
 
-update: feed.json
+update: feed.json feed.atom
 
 feed.json: news.json ./scripts/convert-to-json-feed.nu
 	$(NU) ./scripts/convert-to-json-feed.nu $< --feed-url https://raw.githubusercontent.com/kpbaks/home-manager.news/main/$@ > $@
+
+feed.atom: feed.json ./scripts/convert-to-atom.nu
+	$(NU) ./scripts/convert-to-atom.nu $< --feed-url https://raw.githubusercontent.com/kpbaks/home-manager.news/main/$@ > $@
 
 .INTERMEDIATE: news.json
 news.json:
