@@ -1,7 +1,8 @@
 {
   "$declared": {
     "flake-parts": "github:hercules-ci/flake-parts",
-    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable"
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
+    "roc-overlay": "github:roc-lang/roc-overlay"
   },
   "flake-parts": {
     "type": "github",
@@ -19,6 +20,15 @@
     "rev": "08188e72276848880a783b2a36619fe3766f3173",
     "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
     "lastModified": 1798271609,
+    "public": true
+  },
+  "roc-overlay": {
+    "type": "github",
+    "owner": "roc-lang",
+    "repo": "roc-overlay",
+    "rev": "0c0c18c3f6c628d0348cd26d671441389ecb04b0",
+    "narHash": "sha256-7DeBQ5+nPmIVmQe8HzdCXppvCmKDlNy2hhm8hTT7g1M=",
+    "lastModified": 1798454617,
     "public": true
   }
 }

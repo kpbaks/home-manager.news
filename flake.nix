@@ -22,7 +22,9 @@
           # https://flake.parts/overlays#consuming-an-overlay
           _module.args.pkgs = import inputs.nixpkgs {
             inherit system;
-            overlays = [ ];
+            overlays = [
+              inputs.roc-overlay.overlays.default
+            ];
             config = { };
           };
 
@@ -43,6 +45,7 @@
               nufmt
               nushell
               prek
+              roc
               rumdl
               shellcheck
               shfmt
