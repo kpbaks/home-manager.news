@@ -1,0 +1,23 @@
+#:schema https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/rumdl.json
+
+[per-file-ignores]
+"README.md" = [
+  "MD033",
+]
+
+# https://rumdl.dev/code-block-tools/
+[code-block-tools]
+enabled = true
+on-missing-language-definition = "warn"
+on-missing-tool-binary = "fail-fast"
+
+[code-block-tools.languages]
+# keep-sorted start block=yes
+go = { format = ["gofmt"] }
+json = { lint = ["jq"], format = ["jq"] }
+nix = { format = ["nixfmt"] }
+python = { lint = ["ruff:check"], format = ["ruff:format"] }
+rust = { format = ["rustfmt"] }
+shell = { lint = ["shellcheck"], format = ["shfmt"] }
+toml = { lint = ["tombi:lint"], format = ["tombi:format"] }
+# keep-sorted end

@@ -1,0 +1,16 @@
+# ---
+# https://stackoverflow.com/a/79992224
+# To apply eol changes run `git add --renormalize .`
+
+# Default rule: Auto-detect text files and normalize line endings to LF
+* text=auto eol=lf
+
+# Windows batch files require CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell scripts require LF
+*.sh text eol=lf
+# ---
+
+/flake.lock gitlab-language=json

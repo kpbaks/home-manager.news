@@ -1,0 +1,4 @@
+[blame]
+	# https://git-scm.com/docs/git-blame#Documentation/git-blame.txt-blameignoreRevsFile
+	# [file:./.git-blame-ignore-revs]
+	ignoreRevsFile = ".git-blame-ignore-revs"

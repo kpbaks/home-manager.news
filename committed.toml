@@ -1,0 +1,9 @@
+#:schema https://raw.githubusercontent.com/crate-ci/committed/master/config.schema.json
+
+# https://github.com/crate-ci/committed/blob/main/docs/reference.md#configuration
+
+subject_capitalized = true
+subject_not_punctuated = true
+imperative_subject = true
+
+style = "none"

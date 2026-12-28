@@ -1,0 +1,7 @@
+/.direnv/
+/.env.local
+/.envrc.local
+# https://github.com/firecow/gitlab-ci-local#project-file-variables
+/.gitlab-ci-local-variables.yml
+# https://maki.sh/docs/configuration/#personal-instructions
+/AGENTS.local.md

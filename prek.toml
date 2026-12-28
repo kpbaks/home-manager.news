@@ -1,0 +1,111 @@
+# Configuration file for `prek`, a git hook framework written in Rust.
+# See https://prek.j178.dev for more information.
+#:schema https://www.schemastore.org/prek.json
+
+# Needed to have access to https://prek.j178.dev/reference/configuration/?h=stage#stage_fixed
+minimum_prek_version = "0.6.0"
+
+# Limit default stages to only "pre-commit"
+# The default behavior (asserted at version 0.5.5)
+# is to use a hook for all stages, if the hook itself does not
+# list which stages it should run for.
+# This results IMO redundant checking e.g. for stages
+# like "commit-msg", as a lot of the hooks will already run
+# for "pre-commit"
+# The interpretation of the setting is documented here:
+# https://prek.j178.dev/reference/configuration/?h=stages#default_stages
+default_stages = ["pre-commit"]
+
+# https://prek.j178.dev/reference/configuration/?h=update#global-update
+[update]
+cooldown_days = 7
+freeze = true
+include_tags = "v*"
+exclude_tags = ["*-{alpha,beta,rc}*"]
+
+# `prek util list-builtins`
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "trailing-whitespace", stage_fixed = true },
+  { id = "end-of-file-fixer", stage_fixed = true },
+  { id = "check-added-large-files" },
+  { id = "check-executables-have-shebangs" },
+  { id = "check-shebang-scripts-are-executable" },
+  { id = "check-merge-conflict" },
+  { id = "check-toml" },
+  { id = "check-yaml" },
+  { id = "destroyed-symlinks" },
+  { id = "check-symlinks" },
+  { id = "mixed-line-ending" },
+]
+
+[[repos]]
+repo = "https://github.com/google/keep-sorted"
+rev = "167f8ca836e2a3639087849ce0a2f702f8835f88" # frozen: v0.11.0
+# https://github.com/google/keep-sorted/blob/main/.pre-commit-hooks.yaml
+hooks = [{ id = "keep-sorted" }]
+
+[[repos]]
+repo = "https://github.com/stepchowfun/tagref"
+rev = "1b7a87fbf91bf64ff7c1337c383a72f0822f5288" # frozen: v1.14.0
+# https://github.com/google/keep-sorted/blob/main/.pre-commit-hooks.yaml
+hooks = [{ id = "tagref" }]
+
+[[repos]]
+repo = "https://github.com/rvben/rumdl-pre-commit"
+rev = "10e90d8bc9f1e08f45b243a79d7340e6d8df4020" # frozen: v0.3.11
+hooks = [
+  { id = "rumdl", args = [
+    "--fix",
+  ] },
+  { id = "rumdl-fmt", stage_fixed = true },
+]
+
+[[repos]]
+repo = "https://github.com/tombi-toml/tombi-pre-commit"
+rev = "da554525c80511263760baeff0285b8c4b0810a3"                             # frozen: v1.12.0
+hooks = [{ id = "tombi-format", stage_fixed = true }, { id = "tombi-lint" }]
+
+[[repos]]
+repo = "https://github.com/gitleaks/gitleaks"
+rev = "83d9cd684c87d95d656c1458ef04895a7f1cbd8e" # frozen: v8.30.1
+hooks = [{ id = "gitleaks" }]
+
+[[repos]]
+hooks = [
+  {
+    id = "yamlfmt",
+    exclude = {
+      glob = ["**/*.enc.yaml"],
+    },
+    stage_fixed = true,
+  }
+]repo = "https://github.com/google/yamlfmt"
+rev = "21ca5323a9c87ee37a434e0ca908efc0a89daa07" # frozen: v0.21.0
+
+[[repos]]
+repo = "https://github.com/crate-ci/committed"
+rev = "02af07ed1d11ad69a96ab75f08c9831a4e2c00da" # frozen: v1.1.12
+hooks = [{ id = "committed" }]
+
+[[repos]]
+repo = "https://github.com/ewhauser/shuck"
+rev = "dcfb6bf1329b2688e927849f8607319c01bf0fca" # frozen: v0.2.13
+hooks = [{ id = "shuck" }]
+
+[[repos]]
+repo = "https://github.com/editorconfig-checker/editorconfig-checker"
+rev = "1cfc846511d1d668aad20a2268f41fabb576d2ee"                      # frozen: v4.1.0
+hooks = [{ id = "editorconfig-checker" }]
+
+[[repos]]
+hooks = [
+  {
+    id = "shellcheck",
+    name = "shellcheck",
+    language = "system",
+    entry = "shellcheck",
+    types = ["shell"],
+  },
+]repo = "local"
