@@ -25,6 +25,17 @@ longer installs Floorp by default. Install Floorp another way, or set
 </content>
   </entry>
   <entry>
+    <id>urn:home-manager-news:bf46581b3892dcca342e9de5bc4d43bb65c32c56470a657c61ec9e3e9f8840e9</id>
+    <title>A new module is available: &apos;programs.nano&apos;.</title>
+    <published>2026-12-09T22:27:31+00:00</published>
+    <updated>2026-12-09T22:27:31+00:00</updated>
+    <content type="text">A new module is available: &apos;programs.nano&apos;.
+
+nano is a small, user-friendly console text editor.
+The module installs it and provides syntax highlighting configuration.
+</content>
+  </entry>
+  <entry>
     <id>urn:home-manager-news:8324bb6ee471ca7260a4a63a75c53a3453fd81812f5cbd0704764adc9e0512a1</id>
     <title>On macOS, string values of &apos;programs.nh.clean.extraArgs&apos; are now split</title>
     <published>2026-12-07T05:46:20+00:00</published>
@@ -1972,7 +1983,7 @@ automatically loaded from the generated `hyprland.lua` with `require(...)`.
     <updated>2026-05-10T20:18:04+00:00</updated>
     <content type="text">A new module is available: &apos;programs.t3code&apos;.
 
-T3 Code is a minimal web GUI for coding agents; the module installs
+T3 Code is a minimal web GUI for coding agents; the module installs 
 the application and can manage its JSON settings in &apos;~/.t3/userdata/&apos;.
 </content>
   </entry>
@@ -4622,7 +4633,7 @@ To resolve this, please alter your settings to use snake_case.
     <updated>2025-06-15T02:49:02+00:00</updated>
     <content type="text">A new module is available: &apos;programs.anki&apos;.
 
-Anki is a spaced repetition flashcard program.
+Anki is a spaced repetition flashcard program. 
 </content>
   </entry>
   <entry>
@@ -5196,7 +5207,7 @@ tiling window manager on macOS.
     <content type="text">A new module is available: &apos;services.skhd&apos;.
 
 Simple Hotkey Daemon (skhd) is a simple macOS hotkey daemon that allows
-defining system-wide keyboard shortcuts for launching applications and
+defining system-wide keyboard shortcuts for launching applications and 
 shell commands. The module enables configuration of key combinations, modifiers,
 and associated actions, and integrates well with window managers like yabai.
 </content>
