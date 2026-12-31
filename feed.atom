@@ -1,7 +1,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://raw.githubusercontent.com/kpbaks/home-manager.news/main/feed.atom</id>
   <title>home-manager news</title>
-  <updated>2026-12-18T21:36:12+00:00</updated>
+  <updated>2026-12-31T13:25:07+00:00</updated>
   <author>
     <name>Home Manager</name>
   </author>
@@ -11,6 +11,26 @@
   </link>
   <link rel="alternate" type="application/feed+json" href="https://raw.githubusercontent.com/kpbaks/home-manager.news/main/feed.json">
   </link>
+  <entry>
+    <id>urn:home-manager-news:bf8d2d3770b1ac540b295f18c0245e26bb2fbcbd2a77e386de9daf20fcd93485</id>
+    <title>xdg.autostart: Since XDG Autostart is only supported on Linux, the</title>
+    <published>2026-12-31T13:25:07+00:00</published>
+    <updated>2026-12-31T13:25:07+00:00</updated>
+    <content type="text">xdg.autostart: Since XDG Autostart is only supported on Linux, the
+module asserts that it is only enabled on Linux. Hence, you need to
+disable it on other platforms by setting
+
+  xdg.autostart.enable = pkgs.stdenv.hostPlatform.isLinux;
+</content>
+  </entry>
+  <entry>
+    <id>urn:home-manager-news:a32aa4bc216afb760849ae178813a811fd4d7ba30a4f77afaca3958dece85f67</id>
+    <title>A new module is available: &apos;programs.ratune&apos;.</title>
+    <published>2026-12-27T11:43:03+00:00</published>
+    <updated>2026-12-27T11:43:03+00:00</updated>
+    <content type="text">A new module is available: &apos;programs.ratune&apos;.
+</content>
+  </entry>
   <entry>
     <id>urn:home-manager-news:02f12a1071744dd64870a45921d409a26bb94e815255b85e8e07c9bf40dab2a4</id>
     <title>The `programs.floorp.package` option now defaults to `null`.</title>
