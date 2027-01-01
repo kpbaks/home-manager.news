@@ -24,6 +24,15 @@ disable it on other platforms by setting
 </content>
   </entry>
   <entry>
+    <id>urn:home-manager-news:cc5b5a1b064786842497d8a4a314b8da45d09d8b81db0cebfe89c42beb023dc2</id>
+    <title>ZapFast can be configured to automatically start on login via the</title>
+    <published>2026-12-27T19:19:02+00:00</published>
+    <updated>2026-12-27T19:19:02+00:00</updated>
+    <content type="text">ZapFast can be configured to automatically start on login via the
+`programs.zapfast.autostart` option.
+</content>
+  </entry>
+  <entry>
     <id>urn:home-manager-news:a32aa4bc216afb760849ae178813a811fd4d7ba30a4f77afaca3958dece85f67</id>
     <title>A new module is available: &apos;programs.ratune&apos;.</title>
     <published>2026-12-27T11:43:03+00:00</published>

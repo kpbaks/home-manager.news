@@ -11,6 +11,12 @@
       "content_text": "xdg.autostart: Since XDG Autostart is only supported on Linux, the\nmodule asserts that it is only enabled on Linux. Hence, you need to\ndisable it on other platforms by setting\n\n  xdg.autostart.enable = pkgs.stdenv.hostPlatform.isLinux;\n"
     },
     {
+      "id": "cc5b5a1b064786842497d8a4a314b8da45d09d8b81db0cebfe89c42beb023dc2",
+      "date_published": "2026-12-27T19:19:02+00:00",
+      "title": "ZapFast can be configured to automatically start on login via the",
+      "content_text": "ZapFast can be configured to automatically start on login via the\n`programs.zapfast.autostart` option.\n"
+    },
+    {
       "id": "a32aa4bc216afb760849ae178813a811fd4d7ba30a4f77afaca3958dece85f67",
       "date_published": "2026-12-27T11:43:03+00:00",
       "title": "A new module is available: 'programs.ratune'.",
