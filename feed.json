@@ -5,6 +5,12 @@
   "language": "en",
   "items": [
     {
+      "id": "a6f8427b7bd814257ed5f24fbd0d5a3dcad0e6482219d0f62bd2f35832625e58",
+      "date_published": "2027-01-02T04:37:18+00:00",
+      "title": "The `services.redshift` module has been removed.",
+      "content_text": "The `services.redshift` module has been removed.\n\nNixpkgs removed the `redshift` package because Redshift is unmaintained\nand archived upstream. Consider migrating to `services.gammastep`\ninstead.\n"
+    },
+    {
       "id": "bf8d2d3770b1ac540b295f18c0245e26bb2fbcbd2a77e386de9daf20fcd93485",
       "date_published": "2026-12-31T13:25:07+00:00",
       "title": "xdg.autostart: Since XDG Autostart is only supported on Linux, the",
